@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindZen 🌿</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#101a35;
+      --card:rgba(255,255,255,.08);
+      --card2:rgba(255,255,255,.12);
+      --text:#eef2ff;
+      --muted:#b8c0e0;
+      --accent:#8b5cf6;
+      --accent2:#22c55e;
+      --accent3:#38bdf8;
+      --danger:#fb7185;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, rgba(139,92,246,.25), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(56,189,248,.18), transparent 28%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .stars, .stars:before, .stars:after{
+      position:fixed;
+      inset:0;
+      content:"";
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.9) 1px, transparent 0),
+        radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.7) 1px, transparent 0),
+        radial-gradient(1px 1px at 200px 140px, rgba(255,255,255,.6) 1px, transparent 0),
+        radial-gradient(1px 1px at 320px 220px, rgba(255,255,255,.8) 1px, transparent 0),
+        radial-gradient(1px 1px at 460px 110px, rgba(255,255,255,.5) 1px, transparent 0);
+      background-size: 520px 320px;
+      opacity:.35;
+      animation: drift 80s linear infinite;
+      pointer-events:none;
+    }
+    .stars:before{transform:translateY(-20px);opacity:.22}
+    .stars:after{transform:translateY(-40px);opacity:.12}
+    @keyframes drift{to{transform:translate3d(-120px,80px,0)}}
+
+    .wrap{
+      width:min(1200px, calc(100% - 28px));
+      margin:0 auto;
+      padding:18px 0 40px;
+      position:relative;
+      z-index:1;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      padding:14px 4px 16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:18px;
+      background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(56,189,248,.9));
+      box-shadow:0 12px 30px rgba(139,92,246,.35);
+      display:grid;place-items:center;
+      font-size:1.6rem;
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform:translateY(-4px)}}
+    h1{margin:0;font-size:clamp(1.5rem, 3vw, 2.4rem)}
+    .sub{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
+    .badge{
+      padding:9px 12px;border-radius:999px;
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      font-size:.9rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+      margin-top:10px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(18px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:auto -30% -55% auto;
+      width:220px;height:220px;
+      background:radial-gradient(circle, rgba(139,92,246,.18), transparent 70%);
+      pointer-events:none;
+    }
+
+    .hero{grid-column:span 12; display:grid; grid-template-columns:1.15fr .85fr; gap:16px; align-items:center;}
+    .panel{grid-column:span 6;}
+    .panel.wide{grid-column:span 12;}
+
+    .hero h2{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.05}
+    .hero p{margin:0;color:var(--muted);line-height:1.6}
+    .quote{
+      margin-top:14px;
+      padding:14px 16px;border-radius:18px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.08);
+      color:#f6f7ff;
+      font-style:italic;
+    }
+
+    .hero-art{
+      min-height:320px;
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .orb{
+      width:min(280px, 70vw); aspect-ratio:1;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(255,255,255,.1) 16%, transparent 18%),
+        radial-gradient(circle at 50% 50%, rgba(56,189,248,.22), rgba(139,92,246,.26) 40%, rgba(34,197,94,.12) 60%, transparent 70%),
+        linear-gradient(135deg, rgba(139,92,246,.42), rgba(56,189,248,.28));
+      box-shadow: 0 0 0 18px rgba(255,255,255,.03), 0 0 90px rgba(56,189,248,.14), inset 0 0 40px rgba(255,255,255,.08);
+      animation: breathe 7s ease-in-out infinite;
+      position:relative;
+    }
+    .orb:before,.orb:after{
+      content:"";
+      position:absolute; inset:12% 12%;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.18);
+      animation: spin 18s linear infinite;
+    }
+    .orb:after{
+      inset:22% 22%;
+      animation-duration:28s;
+      border-style:dashed;
+      opacity:.6;
+    }
+    @keyframes breathe{
+      0%,100%{transform:scale(.92)}
+      25%{transform:scale(1)}
+      50%{transform:scale(1.1)}
+      75%{transform:scale(1)}
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .orb-label{
+      position:absolute;
+      bottom:16px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(15,18,32,.55);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-size:.92rem;
+    }
+
+    .section-title{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin:0 0 14px;
+    }
+    .section-title h3{margin:0;font-size:1.08rem}
+    .tiny{color:var(--muted);font-size:.88rem}
+
+    .breath-box{
+      display:grid;place-items:center;
+      min-height:320px;
+      gap:14px;
+    }
+    .breath-circle{
+      width:210px;height:210px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.95), rgba(56,189,248,.15) 18%, rgba(139,92,246,.22) 45%, rgba(255,255,255,.05) 70%);
+      box-shadow:0 0 45px rgba(139,92,246,.18), inset 0 0 30px rgba(255,255,255,.08);
+      transform:scale(.75);
+      transition:transform 4s ease;
+      position:relative;
+    }
+    .breath-circle.active{animation:none}
+    .breath-circle.inhale{transform:scale(1.08)}
+    .breath-circle.hold{transform:scale(1.08)}
+    .breath-circle.exhale{transform:scale(.75)}
+    .center-label{
+      position:absolute;inset:0;display:grid;place-items:center;
+      text-align:center;padding:20px;font-weight:700;font-size:1.1rem;
+    }
+    .cycle{
+      display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+    }
+
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    button{
+      border:0;
+      cursor:pointer;
+      color:#fff;
+      padding:12px 16px;
+      border-radius:16px;
+      font-weight:700;
+      letter-spacing:.2px;
+      background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(56,189,248,.9));
+      box-shadow:0 12px 28px rgba(139,92,246,.22);
+      transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+    }
+    button:hover{transform:translateY(-1px);opacity:.97}
+    button.secondary{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+    button.success{background:linear-gradient(135deg, #22c55e, #14b8a6)}
+    button.danger{background:linear-gradient(135deg, #fb7185, #f97316)}
+    button.small{padding:9px 12px;border-radius:14px;font-size:.92rem}
+
+    .field, textarea, select, input{
+      width:100%;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(10,14,26,.6);
+      color:var(--text);
+      padding:12px 14px;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .field::placeholder, textarea::placeholder, input::placeholder{color:#95a0c7}
+
+    .moods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .mood{
+      padding:12px 10px;border-radius:18px;text-align:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      cursor:pointer; user-select:none;
+      transition:transform .18s ease, background .18s ease;
+    }
+    .mood:hover{transform:translateY(-2px)}
+    .mood.active{background:rgba(139,92,246,.28);border-color:rgba(139,92,246,.55)}
+    .mood .emoji{font-size:1.35rem;display:block;margin-bottom:6px}
+    .mood .name{font-size:.88rem;color:#edf2ff}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .stat{
+      padding:14px;border-radius:18px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .stat b{display:block;font-size:1.5rem}
+    .stat span{color:var(--muted);font-size:.86rem}
+
+    .bar-wrap{
+      height:12px;border-radius:999px;
+      background:rgba(255,255,255,.08);
+      overflow:hidden;
+      margin-top:10px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .bar{
+      height:100%;width:0%;
+      background:linear-gradient(90deg, #22c55e, #38bdf8, #8b5cf6);
+      transition:width .4s ease;
+    }
+
+    .list{display:grid;gap:10px;margin-top:12px}
+    .item{
+      padding:12px 14px;border-radius:16px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+    }
+    .item small{display:block;color:var(--muted);margin-top:3px}
+    .item .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+    .sound-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+
+    .footer{
+      margin:18px 0 4px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .pulse{
+      position:absolute;inset:auto auto 20px 20px;
+      width:140px;height:140px;border-radius:50%;
+      background:radial-gradient(circle, rgba(34,197,94,.2), transparent 70%);
+      animation:pulse 4s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(.9);opacity:.45}
+      50%{transform:scale(1.08);opacity:.8}
+    }
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .panel{grid-column:span 12}
+      .moods,.stats,.sound-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .wrap{width:min(100% - 16px, 1200px)}
+      .topbar{padding-top:8px}
+      .grid{gap:12px}
+      .card{padding:15px}
+      .stats,.moods,.sound-grid{grid-template-columns:1fr}
+      .hero-art{min-height:240px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">🌿</div>
+        <div>
+          <h1>MindZen</h1>
+          <div class="sub">Breathe better. Think clearer. Feel calmer.</div>
+        </div>
+      </div>
+      <div class="badge" id="liveClock">--:--:--</div>
+    </div>
+
+    <div class="grid">
+      <section class="card hero">
+        <div>
+          <h2>Your peaceful digital sanctuary</h2>
+          <p>
+            MindZen is a calming wellness dashboard with breathing exercises, meditation timers,
+            mood tracking, journaling, relaxing sounds, and progress stats.
+          </p>
+          <div class="quote" id="dailyQuote">“Take a deep breath. You are doing better than you think.”</div>
+          <div style="height:14px"></div>
+          <div class="btn-row">
+            <button class="small" onclick="setTheme('calm')">Calm</button>
+            <button class="small secondary" onclick="setTheme('night')">Night</button>
+            <button class="small secondary" onclick="setTheme('sunrise')">Sunrise</button>
+            <button class="small secondary" onclick="newQuote()">New Quote</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"></div>
+          <div class="orb-label">Zen Mode Active</div>
+          <div class="pulse"></div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Breathing Exercise</h3>
+          <span class="tiny" id="breathState">Ready</span>
+        </div>
+        <div class="breath-box">
+          <div class="breath-circle" id="breathCircle">
+            <div class="center-label" id="breathLabel">Click Start</div>
+          </div>
+          <div class="cycle">
+            <span class="badge">Inhale 4s</span>
+            <span class="badge">Hold 4s</span>
+            <span class="badge">Exhale 6s</span>
+          </div>
+          <div class="btn-row">
+            <button class="success" onclick="startBreathing()">Start</button>
+            <button class="secondary" onclick="pauseBreathing()">Pause</button>
+            <button class="danger" onclick="resetBreathing()">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Meditation Timer</h3>
+          <span class="tiny">Focus on the present</span>
+        </div>
+        <div style="font-size:3rem;font-weight:800;text-align:center;margin:8px 0 10px" id="medTime">10:00</div>
+        <div class="btn-row" style="justify-content:center">
+          <button class="small secondary" onclick="setMeditation(5)">5 min</button>
+          <button class="small secondary" onclick="setMeditation(10)">10 min</button>
+          <button class="small secondary" onclick="setMeditation(15)">15 min</button>
+          <button class="small success" onclick="toggleMeditation()">Start</button>
+          <button class="small danger" onclick="resetMeditation()">Reset</button>
+        </div>
+        <div class="bar-wrap"><div class="bar" id="medBar"></div></div>
+        <p class="tiny" style="margin:12px 0 0;text-align:center" id="medStatus">Ready to begin</p>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Mood Tracker</h3>
+          <span class="tiny">Select how you feel</span>
+        </div>
+        <div class="moods">
+          <div class="mood" onclick="pickMood('happy','😊')"><span class="emoji">😊</span><span class="name">Happy</span></div>
+          <div class="mood" onclick="pickMood('calm','😌')"><span class="emoji">😌</span><span class="name">Calm</span></div>
+          <div class="mood" onclick="pickMood('stressed','😣')"><span class="emoji">😣</span><span class="name">Stressed</span></div>
+          <div class="mood" onclick="pickMood('tired','🥱')"><span class="emoji">🥱</span><span class="name">Tired</span></div>
+          <div class="mood" onclick="pickMood('motivated','🔥')"><span class="emoji">🔥</span><span class="name">Motivated</span></div>
+        </div>
+        <p class="tiny" style="margin-top:12px">Today’s mood: <b id="currentMood">Not selected</b></p>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Relaxing Sounds</h3>
+          <span class="tiny">Synth audio only</span>
+        </div>
+        <div class="sound-grid">
+          <button class="secondary" onclick="playSound('rain')">Rain</button>
+          <button class="secondary" onclick="playSound('ocean')">Ocean</button>
+          <button class="secondary" onclick="playSound('forest')">Forest</button>
+          <button class="secondary" onclick="playSound('white')">White Noise</button>
+        </div>
+        <div style="height:10px"></div>
+        <div class="btn-row">
+          <button class="success" onclick="stopSound()">Stop Sound</button>
+          <button class="secondary" onclick="toggleMute()">Mute/Unmute</button>
+        </div>
+        <p class="tiny" id="soundLabel" style="margin-top:10px">Sound: Off</p>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Gratitude Journal</h3>
+          <span class="tiny">Write one good thing</span>
+        </div>
+        <textarea id="journalInput" placeholder="What made you feel grateful today?"></textarea>
+        <div style="height:10px"></div>
+        <div class="btn-row">
+          <button onclick="saveJournal()">Save Entry</button>
+          <button class="secondary" onclick="clearJournal()">Clear Journal</button>
+        </div>
+        <div class="list" id="journalList"></div>
+      </section>
+
+      <section class="card panel">
+        <div class="section-title">
+          <h3>Wellness Stats</h3>
+          <span class="tiny">Saved locally</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="medCount">0</b><span>Meditations</span></div>
+          <div class="stat"><b id="breathCount">0</b><span>Breath Sessions</span></div>
+          <div class="stat"><b id="journalCount">0</b><span>Journal Entries</span></div>
+          <div class="stat"><b id="streakCount">0</b><span>Zen Streak</span></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="stat">
+          <span>Peace Level</span>
+          <div class="bar-wrap"><div class="bar" id="peaceBar"></div></div>
+        </div>
+        <div style="height:10px"></div>
+        <button class="secondary" onclick="logZen()">Log Today’s Zen</button>
+      </section>
+
+      <section class="card panel wide">
+        <div class="section-title">
+          <h3>Daily Reflection</h3>
+          <span class="tiny">Quick self-check</span>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:12px;margin-top:0">
+          <div style="grid-column:span 4">
+            <input class="field" id="reflection1" placeholder="One thing I learned..." />
+          </div>
+          <div style="grid-column:span 4">
+            <input class="field" id="reflection2" placeholder="One thing I release..." />
+          </div>
+          <div style="grid-column:span 4">
+            <input class="field" id="reflection3" placeholder="One thing I appreciate..." />
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="btn-row">
+          <button onclick="saveReflection()">Save Reflection</button>
+          <button class="secondary" onclick="clearReflection()">Clear</button>
+        </div>
+        <div class="list" id="reflectionList"></div>
+      </section>
+    </div>
+
+    <div class="footer">MindZen • one-page HTML wellness dashboard</div>
+  </div>
+
+  <script>
+    const LS = {
+      mood: 'mindzen_mood',
+      journal: 'mindzen_journal',
+      stats: 'mindzen_stats',
+      theme: 'mindzen_theme',
+      reflection: 'mindzen_reflection',
+      zenDate: 'mindzen_zen_date'
+    };
+
+    const quotes = [
+      "Take a deep breath. You are doing better than you think.",
+      "Rest is a part of progress.",
+      "Calm mind, clear path.",
+      "Slow down. Your peace matters.",
+      "You do not have to do everything today."
+    ];
+
+    const defaultStats = {
+      meditations: 0,
+      breaths: 0,
+      entries: 0,
+      streak: 0,
+      peace: 32
+    };
+
+    let stats = JSON.parse(localStorage.getItem(LS.stats) || 'null') || defaultStats;
+    let mood = localStorage.getItem(LS.mood) || '';
+    let journals = JSON.parse(localStorage.getItem(LS.journal) || '[]');
+    let reflections = JSON.parse(localStorage.getItem(LS.reflection) || '[]');
+
+    let breathTimer = null;
+    let breathStage = 0;
+    let breathingOn = false;
+
+    let medTimer = null;
+    let medRunning = false;
+    let medSeconds = 600;
+    let medTotal = 600;
+
+    let audioCtx = null;
+    let soundNode = null;
+    let muted = false;
+
+    function saveAll(){
+      localStorage.setItem(LS.stats, JSON.stringify(stats));
+      localStorage.setItem(LS.mood, mood);
+      localStorage.setItem(LS.journal, JSON.stringify(journals));
+      localStorage.setItem(LS.reflection, JSON.stringify(reflections));
+    }
+
+    function pad(n){ return String(n).padStart(2, '0'); }
+
+    function tickClock(){
+      const now = new Date();
+      document.getElementById('liveClock').textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    function newQuote(){
+      document.getElementById('dailyQuote').textContent =
+        '“' + quotes[Math.floor(Math.random() * quotes.length)] + '”';
+    }
+
+    function setTheme(name){
+      const root = document.documentElement.style;
+      if(name === 'calm'){
+        root.setProperty('--bg1', '#0b1020');
+        root.setProperty('--bg2', '#101a35');
+      }else if(name === 'night'){
+        root.setProperty('--bg1', '#060816');
+        root.setProperty('--bg2', '#111827');
+      }else if(name === 'sunrise'){
+        root.setProperty('--bg1', '#1b1030');
+        root.setProperty('--bg2', '#3a1f4f');
+      }
+      localStorage.setItem(LS.theme, name);
+    }
+
+    function applySavedTheme(){
+      const t = localStorage.getItem(LS.theme) || 'calm';
+      setTheme(t);
+    }
+
+    function renderStats(){
+      document.getElementById('medCount').textContent = stats.meditations;
+      document.getElementById('breathCount').textContent = stats.breaths;
+      document.getElementById('journalCount').textContent = journals.length;
+      document.getElementById('streakCount').textContent = stats.streak;
+      document.getElementById('peaceBar').style.width = Math.min(stats.peace, 100) + '%';
+      document.getElementById('currentMood').textContent = mood ? mood : 'Not selected';
+      document.getElementById('soundLabel').textContent = 'Sound: ' + (soundNode ? soundNode.typeName : 'Off');
+      highlightMood();
+      renderJournal();
+      renderReflections();
+    }
+
+    function highlightMood(){
+      document.querySelectorAll('.mood').forEach(el => el.classList.remove('active'));
+      if(!mood) return;
+      [...document.querySelectorAll('.mood')].forEach(el => {
+        if(el.textContent.toLowerCase().includes(mood)) el.classList.add('active');
+      });
+    }
+
+    function pickMood(name, emoji){
+      mood = name;
+      localStorage.setItem(LS.mood, mood);
+      stats.peace = Math.min(100, stats.peace + (name === 'calm' ? 8 : name === 'motivated' ? 6 : 2));
+      saveAll();
+      renderStats();
+      document.getElementById('dailyQuote').textContent = `“Today you are feeling ${emoji} ${name}.”`;
+    }
+
+    function startBreathing(){
+      clearInterval(breathTimer);
+      breathingOn = true;
+      breathStage = 0;
+      document.getElementById('breathState').textContent = 'Breathing...';
+      runBreathStage();
+      breathTimer = setInterval(() => {
+        breathStage = (breathStage + 1) % 3;
+        runBreathStage();
+      }, 4000);
+    }
+
+    function runBreathStage(){
+      const circle = document.getElementById('breathCircle');
+      const label = document.getElementById('breathLabel');
+      if(breathStage === 0){
+        circle.className = 'breath-circle inhale';
+        label.textContent = 'Inhale';
+      }else if(breathStage === 1){
+        circle.className = 'breath-circle hold';
+        label.textContent = 'Hold';
+      }else{
+        circle.className = 'breath-circle exhale';
+        label.textContent = 'Exhale';
+      }
+      if(breathingOn) {
+        stats.peace = Math.min(100, stats.peace + 1);
+        renderStats();
+      }
+    }
+
+    function pauseBreathing(){
+      clearInterval(breathTimer);
+      breathingOn = false;
+      document.getElementById('breathState').textContent = 'Paused';
+      document.getElementById('breathLabel').textContent = 'Paused';
+    }
+
+    function resetBreathing(){
+      pauseBreathing();
+      document.getElementById('breathCircle').className = 'breath-circle';
+      document.getElementById('breathLabel').textContent = 'Click Start';
+      document.getElementById('breathState').textContent = 'Ready';
+      stats.breaths++;
+      stats.peace = Math.min(100, stats.peace + 4);
+      saveAll();
+      renderStats();
+    }
+
+    function setMeditation(mins){
+      medTotal = mins * 60;
+      medSeconds = medTotal;
+      medRunning = false;
+      clearInterval(medTimer);
+      updateMeditationUI();
+      document.getElementById('medStatus').textContent = `${mins} minute session ready`;
+    }
+
+    function toggleMeditation(){
+      if(medRunning){
+        medRunning = false;
+        clearInterval(medTimer);
+        document.getElementById('medStatus').textContent = 'Paused';
+        return;
+      }
+      medRunning = true;
+      document.getElementById('medStatus').textContent = 'Meditating...';
+      medTimer = setInterval(() => {
+        medSeconds--;
+        if(medSeconds <= 0){
+          clearInterval(medTimer);
+          medRunning = false;
+          medSeconds = medTotal;
+          stats.meditations++;
+          stats.peace = Math.min(100, stats.peace + 10);
+          saveAll();
+          renderStats();
+          document.getElementById('medStatus').textContent = 'Session complete!';
+          alert('Meditation session completed. Great job!');
+        }
+        updateMeditationUI();
+      }, 1000);
+    }
+
+    function resetMeditation(){
+      clearInterval(medTimer);
+      medRunning = false;
+      medSeconds = medTotal;
+      document.getElementById('medStatus').textContent = 'Ready to begin';
+      updateMeditationUI();
+    }
+
+    function updateMeditationUI(){
+      const m = Math.floor(medSeconds / 60);
+      const s = medSeconds % 60;
+      document.getElementById('medTime').textContent = `${pad(m)}:${pad(s)}`;
+      const pct = ((medTotal - medSeconds) / medTotal) * 100;
+      document.getElementById('medBar').style.width = pct + '%';
+    }
+
+    function playSound(type){
+      stopSound();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      muted = false;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.05;
+      gain.connect(audioCtx.destination);
+
+      if(type === 'white'){
+        const bufferSize = 2 * audioCtx.sampleRate;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+        for(let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gain);
+        source.start();
+        soundNode = { source, gain, typeName: 'White Noise' };
+      } else {
+        const osc = audioCtx.createOscillator();
+        osc.type = type === 'ocean' ? 'sine' : type === 'forest' ? 'triangle' : 'sawtooth';
+        osc.frequency.value = type === 'rain' ? 220 : type === 'ocean' ? 110 : type === 'forest' ? 180 : 140;
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = type === 'rain' ? 0.7 : type === 'ocean' ? 0.2 : 0.5;
+        lfoGain.gain.value = type === 'rain' ? 30 : type === 'ocean' ? 18 : 10;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        osc.connect(gain);
+        osc.start();
+        lfo.start();
+        soundNode = { source: osc, lfo, gain, typeName: type.charAt(0).toUpperCase() + type.slice(1) };
+      }
+
+      document.getElementById('soundLabel').textContent = 'Sound: ' + soundNode.typeName;
+    }
+
+    function stopSound(){
+      if(!soundNode) return;
+      try{
+        if(soundNode.source.stop) soundNode.source.stop();
+        if(soundNode.lfo && soundNode.lfo.stop) soundNode.lfo.stop();
+      }catch(e){}
+      soundNode = null;
+      document.getElementById('soundLabel').textContent = 'Sound: Off';
+    }
+
+    function toggleMute(){
+      if(!soundNode || !audioCtx) return;
+      muted = !muted;
+      soundNode.gain.gain.value = muted ? 0 : 0.05;
+      document.getElementById('soundLabel').textContent = 'Sound: ' + soundNode.typeName + (muted ? ' (Muted)' : '');
+    }
+
+    function saveJournal(){
+      const text = document.getElementById('journalInput').value.trim();
+      if(!text) return;
+      journals.unshift({ text, time: new Date().toLocaleString() });
+      stats.entries++;
+      stats.peace = Math.min(100, stats.peace + 3);
+      saveAll();
+      document.getElementById('journalInput').value = '';
+      renderStats();
+    }
+
+    function renderJournal(){
+      const box = document.getElementById('journalList');
+      box.innerHTML = journals.length ? journals.map((j, i) => `
+        <div class="item">
+          <div>
+            <b>${j.text}</b>
+            <small>${j.time}</small>
+          </div>
+          <div class="actions">
+            <button class="small secondary" onclick="deleteJournal(${i})">Delete</button>
+          </div>
+        </div>
+      `).join('') : `<div class="tiny">No journal entries yet.</div>`;
+    }
+
+    function deleteJournal(i){
+      journals.splice(i, 1);
+      saveAll();
+      renderStats();
+    }
+
+    function clearJournal(){
+      journals = [];
+      saveAll();
+      renderStats();
+    }
+
+    function logZen(){
+      const today = new Date().toDateString();
+      const last = localStorage.getItem(LS.zenDate);
+      if(last !== today){
+        stats.streak += 1;
+        localStorage.setItem(LS.zenDate, today);
+      }
+      stats.peace = Math.min(100, stats.peace + 5);
+      saveAll();
+      renderStats();
+      alert('Zen logged for today.');
+    }
+
+    function saveReflection(){
+      const a = document.getElementById('reflection1').value.trim();
+      const b = document.getElementById('reflection2').value.trim();
+      const c = document.getElementById('reflection3').value.trim();
+      if(!a && !b && !c) return;
+      reflections.unshift({
+        a, b, c,
+        time: new Date().toLocaleString()
+      });
+      saveAll();
+      clearReflectionFields();
+      renderReflections();
+    }
+
+    function renderReflections(){
+      const box = document.getElementById('reflectionList');
+      box.innerHTML = reflections.length ? reflections.map((r, i) => `
+        <div class="item">
+          <div>
+            <b>Reflection</b>
+            <small>Learned: ${r.a || '-'}<br>Released: ${r.b || '-'}<br>Appreciated: ${r.c || '-'}<br>${r.time}</small>
+          </div>
+          <div class="actions">
+            <button class="small secondary" onclick="deleteReflection(${i})">Delete</button>
+          </div>
+        </div>
+      `).join('') : `<div class="tiny">No reflections saved yet.</div>`;
+    }
+
+    function deleteReflection(i){
+      reflections.splice(i, 1);
+      saveAll();
+      renderReflections();
+    }
+
+    function clearReflection(){
+      clearReflectionFields();
+    }
+
+    function clearReflectionFields(){
+      document.getElementById('reflection1').value = '';
+      document.getElementById('reflection2').value = '';
+      document.getElementById('reflection3').value = '';
+    }
+
+    function applyMoodFromStorage(){
+      if(!mood) return;
+      highlightMood();
+    }
+
+    function heartbeat(){
+      if(stats.peace < 100 && Math.random() > 0.75) stats.peace += 1;
+      saveAll();
+      renderStats();
+    }
+
+    setInterval(heartbeat, 15000);
+
+    applySavedTheme();
+    setMeditation(10);
+    updateMeditationUI();
+    renderStats();
+    applyMoodFromStorage();
+    newQuote();
+  </script>
+</body>
+</html>
